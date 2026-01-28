@@ -1,0 +1,35 @@
+<html lang="es">
+<%- include ('../partials/head.ejs') %>
+
+    <body>
+        <%- include ('../partials/nav.ejs') %>
+
+            <div class="edit-blog content">
+
+                <form action="/blogs/editar/<%= blogs._id %>" method="post">
+                    <label for="title">Titulo del blog:</label>
+                    <input type="text" id="title" name="title" required value="<%= blogs.title %>">
+                    <br><br>
+                    <label for="snippet">Resumen:</label>
+                    <input type="text" id="snippet" name="snippet" required value="<%= blogs.snippet %>">
+                    <br><br>
+                    <label for="body">Cuerpo del blog:</label>
+                    <input type="text" id="body" name="body" required value="<%= blogs.body %>">
+                    <br><br>
+                    <button type="submit" class="btn-guardar">Guardar cambios</button>
+
+
+                </form>
+
+                <form action="/blogs/<%= blogs._id %>?_method=DELETE" method="POST">
+                    <button type="submit" class="btn-delete"
+                        onclick="return confirm('¿Estás seguro que quieres eliminar este blog?')">
+                        Eliminar Blog
+                    </button>
+                </form>
+            </div>
+
+            <%- include ('../partials/footer.ejs') %>
+    </body>
+
+</html>

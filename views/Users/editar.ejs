@@ -1,0 +1,52 @@
+<html lang="es">
+<%- include('../partials/head.ejs') %>
+
+  <body>
+    <%- include('../partials/nav.ejs') %>
+
+      <div class="edit-user content">
+
+        <h2>Editar usuario</h2>
+
+        <form action="/users/editar/<%= users._id %>" method="POST" class="editarForm" enctype="multipart/form-data">
+          <label>Nombre</label>
+          <input type="text" name="nombre" required value="<%= users.nombre %>">
+
+          <label>Apellidos</label>
+          <input type="text" name="apellidos" required value="<%= users.apellidos %>">
+
+          <label>Sexo</label>
+          <input type="text" name="sexo" required value="<%= users.sexo %>">
+
+          <label>Fecha nacimiento</label>
+          <input type="date" name="fechaNacimiento" required
+            value="<%= users.fechaNacimiento.toISOString().slice(0,10) %>">
+
+          <label>Email</label>
+          <input type="email" name="email" required value="<%= users.email %>">
+
+          <label>Contraseña</label>
+          <input type="password" name="password" required value="<%= users.password %>">
+
+          <% if (users.imagenPerfil) { %>
+            <p>Imagen actual:</p>
+            <img src="<%= users.imagenPerfil %>" alt="imagen de perfil" style="max-width: 100px; max-height: 150px; border-radius: 50%; object-fit: cover;">
+          <% } %>
+          <label for="imagenPerfil">Cambiar imagen de perfil</label>
+          <input type="file" id="imagenPerfil" name="imagenPerfil" accept="image/*">
+          <br><br>
+          <button type="submit" class="btn-guardar">Guardar cambios</button>
+        </form>
+        <br>
+        <form action="/users/<%= users._id %>?_method=DELETE" method="POST">
+          <button type="submit" class="btn-delete"
+            onclick="return confirm('¿Estás seguro que quieres eliminar este usuario?')">
+            Eliminar Usuario
+          </button>
+        </form>
+      </div>
+
+      <%- include('../partials/footer.ejs') %>
+  </body>
+
+</html>

@@ -1,0 +1,30 @@
+<html lang="es">
+<%- include('./partials/head.ejs') %>
+<body>
+
+<h1>Base de Datos</h1>
+
+<h2>Usuarios</h2>
+<ul>
+    <% blogs.forEach(b => { %>
+        <li>
+            <strong><%= b.nombre %> <%= u.apellidos %></strong> — 
+            <%= b.email %>, 
+            Nac: <%= u.fechaNacimiento ? u.fechaNacimiento.toISOString().slice(0,10) : '---' %>
+        </li>
+    <% }) %>
+</ul>
+
+<h2>Blogs</h2>
+<ul>
+    <% blogs.forEach(b => { %>
+        <li>
+            <strong><%= b.title %></strong> — <%= b.snippet %>
+        </li>
+    <% }) %>
+</ul>
+
+<a href="/">Volver</a>
+
+</body>
+</html>

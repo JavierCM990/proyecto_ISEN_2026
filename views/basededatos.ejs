@@ -1,0 +1,108 @@
+<html lang="es">
+<%- include('./partials/head.ejs') %>
+
+    <body>
+        <%- include('../partials/nav.ejs') %>
+
+        <main class="main-content">
+
+            <!-- TABLA BLOGS -->
+            <section class="blogs-section card">
+                <h2>Blogs</h2>
+
+                <% if (blogs.length> 0) { %>
+                    <table border="1" class="table">
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Resumen</th>
+                                <th>Cuerpo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% blogs.forEach(blog=> { %>
+                                <tr>
+                                    <td>
+                                        <%= blog.title %>
+                                    </td>
+                                    <td>
+                                        <%= blog.snippet %>
+                                    </td>
+                                    <td>
+                                        <%= blog.body %>
+                                    </td>
+                                    <td>
+                                        <a href="/blogs/editar/<%= blog._id %>">Editar</a>
+                                        <form action="/blogs/<%= blog._id %>?_method=DELETE" method="POST"
+                                            style="display:inline;">
+                                            <button onclick="return confirm('¿Eliminar este blog?')">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                    <% } else { %>
+                        <p>No hay blogs en la base de datos</p>
+                        <% } %>
+            </section>
+
+
+            <!-- TABLA USUARIOS -->
+            <section class="users-section card">
+                <h2>Usuarios</h2>
+
+                <% if (usuarios.length> 0) { %>
+                    <table border="1" class="table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellidos</th>
+                                <th>Sexo</th>
+                                <th>Nacimiento</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% usuarios.forEach(user=> { %>
+                                <tr>
+                                    <td>
+                                        <%= user.nombre %>
+                                    </td>
+                                    <td>
+                                        <%= user.apellidos %>
+                                    </td>
+                                    <td>
+                                        <%= user.sexo %>
+                                    </td>
+                                    <td>
+                                        <%= user.fechaNacimiento ? user.fechaNacimiento.toISOString().slice(0,10)
+                                            : 'Sin fecha' %>
+                                    </td>
+                                    <td>
+                                        <%= user.email %>
+                                    </td>
+                                    <td>
+                                        <a href="/users/editar/<%= user._id %>">Editar</a>
+                                        <form action="/users/<%= user._id %>?_method=DELETE" method="POST"
+                                            style="display:inline;">
+                                            <button
+                                                onclick="return confirm('¿Eliminar este usuario?')">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                    <% } else { %>
+                        <p>No hay usuarios en la base de datos</p>
+                        <% } %>
+            </section>
+
+        </main>
+
+    </body>
+
+</html>

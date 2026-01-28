@@ -1,0 +1,61 @@
+<html lang="es">
+<%- include('./partials/head.ejs') %>
+
+<body>
+
+<%- include('./partials/nav.ejs') %>
+
+<main class="main-content">
+    
+    <!-- Blogs a la izquierda -->
+    <section class="blogs-section card">
+        <h2>Blogs</h2>
+        <% if (blogs.length > 0) { %>
+            <% blogs.forEach(blog => { %>
+                <div class="single-blog">
+                    <a href="/blogs/editar/<%= blog._id %>">
+                        <h3 class="title"><%= blog.title %></h3>
+                        <p class="snippet"><%= blog.snippet %></p>
+                        <p class="body"><%= blog.body %></p>
+                    </a>
+                    <form action="/blogs/<%= blog._id %>?_method=DELETE" method="post">
+                        <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar este blog?')">Eliminar</button>
+                    </form>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>No hay blogs creados</p>
+        <% } %>
+    </section>
+
+    <!-- Users a la derecha -->
+    <section class="users-section card">
+        <h2>Usuarios</h2>
+        <% if (users.length > 0) { %>
+            <% users.forEach(user => { %>
+                <div class="single-user">
+                    <a href="/users/editar/<%= user._id %>">
+                        <h3 class="nombre"><%= user.nombre %> <%= user.apellidos %></h3>
+                        <p class="sexo">Sexo: <%= user.sexo %></p>
+                        <p class="fechaNacimiento">Nacimiento: <%= user.fechaNacimiento ? user.fechaNacimiento.toISOString().slice(0,10) : 'Sin fecha' %></p>
+                        <p class="email">Email: <%= user.email %></p>
+                        <p class="imagenPerfil">
+                            Imagen de perfil: 
+                            <img src="<%= user.imagenPerfil %>" alt="imagen de perfil" style="max-width: 100px; max-height: 150px; border-radius: 50%; object-fit: cover;">
+                        </p>
+                    </a>
+                    <form action="/users/<%= user._id %>?_method=DELETE" method="post">
+                        <button type="submit" class="btn-delete" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</button>
+                    </form>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>No hay usuarios creados</p>
+        <% } %>
+    </section>
+
+</main>
+
+<%- include('./partials/footer.ejs') %>
+</body>
+</html>

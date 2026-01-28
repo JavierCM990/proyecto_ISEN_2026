@@ -1,0 +1,27 @@
+<html lang="es">
+  <%- include('../partials/head.ejs') %>
+
+<body>
+  <%- include('../partials/nav.ejs') %>
+
+  <div class="create-blog content">
+    <h2>Crear Blog</h2>
+                <form action="/blogs/create" class="editarForm" method="post">
+                    <label for="title">Titulo del blog:</label>
+                    <input type="text" id="title" name="title" required>
+                    <br><br>
+                    <label for="snippet">Resumen:</label>
+                    <input type="text" id="snippet" name="snippet" required">
+                    <br><br>
+                    <label for="body">Cuerpo del blog:</label>
+                    <input type="text" id="body" name="body" required>
+                    <br><br>
+                    <button type="submit" class="btn-guardar">Guardar cambios</button>
+
+
+                </form>
+            </div>
+
+  <%- include('../partials/footer.ejs') %>
+</body>
+</html>
